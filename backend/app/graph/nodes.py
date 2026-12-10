@@ -2,11 +2,47 @@ import logging
 from typing import Any
 
 from app.graph.state import AnalysisState
+from app.llm.text import analyze_email_text
 from app.llm.vision import analyze_screenshot_vision
 from app.models.schemas import EngineResult
 from app.services.screenshot import capture_html_screenshot
 
 logger = logging.getLogger(__name__)
+
+
+def _fallback_engine_result(engine_name: str, exc: Exception) -> EngineResult:
+    """Build a safe low-score EngineResult when an engine fails."""
+    return EngineResult(
+        score=0.0,
+        indicators=[f"{engine_name} analysis unavailable ({type(exc).__name__})"],
+        confidence=0.0,
+    )
+
+
+async def run_text_engine(state: AnalysisState) -> dict[str, Any]:
+    """LangGraph node that runs Gemini NLP analysis on parsed email text.
+
+    Args:
+        state: Current LangGraph ``AnalysisState`` containing parsed and deterministic data.
+
+    Returns:
+        Partial state update ``{"text_result": EngineResult.model_dump()}``.
+    """
+    job_id = state.get("job_id", "unknown")
+    parsed_data = state.get("parsed", {})
+    deterministic_data = state.get("deterministic", {})
+
+    try:
+        result = await analyze_email_text(parsed_data, deterministic_data)
+    except Exception as exc:
+        logger.exception(
+            "Text engine failed for job_id=%s (%s)",
+            job_id,
+            type(exc).__name__,
+        )
+        result = _fallback_engine_result("Text", exc)
+
+    return {"text_result": result.model_dump()}
 
 
 async def run_vision_engine(state: AnalysisState) -> dict[str, Any]:
@@ -38,11 +74,6 @@ async def run_vision_engine(state: AnalysisState) -> dict[str, Any]:
             job_id,
             type(exc).__name__,
         )
-        result = EngineResult(
-            score=0.0,
-            indicators=[f"Vision analysis unavailable ({type(exc).__name__})"],
-            confidence=0.0,
-        )
+        result = _fallback_engine_result("Vision", exc)
 
     return {"vision_result": result.model_dump()}
-
