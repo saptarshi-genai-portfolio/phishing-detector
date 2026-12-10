@@ -140,6 +140,31 @@ You can override `FRONTEND_PORT` and `BACKEND_PORT` without editing `docker-comp
 
 ---
 
+## Updating After Code or Config Changes
+
+Because Docker copies your code into the images at build time, run the matching command from the project root after editing files:
+
+- **Updated both `frontend/` and `backend/` (or unsure):**
+  ```bash
+  docker compose up --build -d
+  ```
+- **Updated `backend/` code only:**
+  ```bash
+  docker compose up --build -d backend
+  ```
+- **Updated `frontend/` code (or `frontend/nginx.conf`) only:**
+  ```bash
+  docker compose up --build -d frontend
+  ```
+- **Updated only `.env`, `backend/.env`, or `FRONTEND_PORT` / `BACKEND_PORT` (no code changes):**
+  ```bash
+  docker compose up -d
+  ```
+
+*(Docker caches `pip install` and `npm ci` layers automatically, so code-only rebuilds take just a few seconds unless `backend/requirements.txt` or `frontend/package*.json` changed.)*
+
+---
+
 ## Common Docker Commands
 
 | Action | Command |
