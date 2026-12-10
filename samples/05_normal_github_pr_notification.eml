@@ -1,0 +1,58 @@
+From: GitHub <notifications@github.com>
+To: Alex Rivera <alex.rivera@acme-corp.example>
+Reply-To: GitHub <noreply@github.com>
+Subject: [acme-org/phishing-detector] Add retry backoff to Gemini client (#142)
+Date: Thu, 10 Dec 2026 14:10:00 +0000
+Message-ID: <acme-org/phishing-detector/pull/142@github.com>
+Authentication-Results: mx.acme-corp.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="gh-boundary-05"
+
+--gh-boundary-05
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+@saptarshi requested your review on acme-org/phishing-detector#142.
+
+Summary:
+- Add tenacity exponential backoff for transient 429/503 responses
+- Add unit tests with mocked Gemini client (+42 / -11 lines)
+
+View it on GitHub:
+https://github.com/acme-org/phishing-detector/pull/142
+
+--
+You are receiving this because your review was requested.
+--gh-boundary-05
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { margin: 0; padding: 28px; background: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; }
+    .box { max-width: 600px; margin: 0 auto; border: 1px solid #d0d7de; border-radius: 6px; padding: 20px 24px; }
+    .meta { font-size: 13px; color: #656d76; margin-bottom: 12px; }
+    .title { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+    .diff { font-family: monospace; font-size: 13px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 4px; padding: 10px 12px; margin: 14px 0; }
+    .link { color: #0969da; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="meta">acme-org / phishing-detector &middot; Pull Request #142</div>
+    <h1 class="title">Add retry backoff to Gemini client</h1>
+    <p style="font-size:14px;line-height:1.5;"><strong>@saptarshi</strong> requested your review on this pull request.</p>
+    <div class="diff">
+      Changed files: 2 &nbsp;|&nbsp; <span style="color:#1a7f37;">+42</span> &nbsp; <span style="color:#cf222e;">-11</span>
+    </div>
+    <p style="font-size:14px;">
+      <a class="link" href="https://github.com/acme-org/phishing-detector/pull/142">View Pull Request #142 on GitHub</a>
+    </p>
+    <p style="font-size:12px;color:#656d76;margin-top:20px;">You are receiving this notification because you are subscribed to this repository.</p>
+  </div>
+</body>
+</html>
+--gh-boundary-05--

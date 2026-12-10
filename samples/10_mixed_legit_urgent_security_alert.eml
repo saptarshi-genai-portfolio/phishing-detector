@@ -1,0 +1,61 @@
+From: Acme Security <security@acme-corp.example>
+To: Alex Rivera <alex.rivera@acme-corp.example>
+Reply-To: Acme Security <security@acme-corp.example>
+Subject: Security notice: New sign-in to your Acme SSO account
+Date: Thu, 10 Dec 2026 17:45:00 +0000
+Message-ID: <sso-alert-7712@acme-corp.example>
+Authentication-Results: mx.acme-corp.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mix-boundary-10"
+
+--mix-boundary-10
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Acme Identity & Security Alert
+
+A new sign-in was recorded for alex.rivera@acme-corp.example:
+- Device: Chrome on Ubuntu Linux
+- Location: Bengaluru, India (approx.)
+- Time: Dec 10, 2026 at 17:44 UTC
+
+If this was you, no action is needed and you can safely ignore this message.
+
+If you do not recognize this sign-in, open your Acme Account Console directly and review active sessions:
+https://account.acme-corp.example/security/sessions
+
+Security Reminder: Acme IT will never ask for your password or MFA codes by email.
+--mix-boundary-10
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { margin: 0; padding: 28px; background: #f8fafc; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; }
+    .card { max-width: 560px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 26px 28px; }
+    .meta { background: #f1f5f9; border-radius: 6px; padding: 14px 16px; margin: 16px 0; font-size: 13px; line-height: 1.6; }
+    .note { font-size: 13px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 14px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:13px;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:0.6px;">Acme Security Notice</div>
+    <h1 style="font-size:19px;margin:8px 0 12px;">New sign-in detected on your Acme SSO account</h1>
+    <p style="font-size:14px;line-height:1.55;">We noticed a sign-in from a new browser session for <strong>alex.rivera@acme-corp.example</strong>:</p>
+    <div class="meta">
+      <div><strong>Browser:</strong> Chrome on Ubuntu Linux</div>
+      <div><strong>Approximate Location:</strong> Bengaluru, India</div>
+      <div><strong>Timestamp:</strong> Dec 10, 2026 &middot; 17:44 UTC</div>
+    </div>
+    <p style="font-size:14px;line-height:1.55;"><strong>If this was you:</strong> No action is required. You can safely archive this notice.</p>
+    <p style="font-size:14px;line-height:1.55;"><strong>If this was not you:</strong> Review your active sessions in the <a href="https://account.acme-corp.example/security/sessions" style="color:#2563eb;">Acme Account Console</a> and revoke unfamiliar devices.</p>
+    <div class="note">
+      Security reminder: Acme IT will never ask you to enter your password inside an email or reply with MFA codes.
+    </div>
+  </div>
+</body>
+</html>
+--mix-boundary-10--

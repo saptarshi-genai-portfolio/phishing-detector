@@ -1,0 +1,72 @@
+From: AWS Billing <no-reply-aws@amazon.com>
+To: Cloud Finance <cloud-billing@acme-corp.example>
+Reply-To: AWS Billing <no-reply-aws@amazon.com>
+Subject: Amazon Web Services Billing Statement Available (November 2026)
+Date: Thu, 10 Dec 2026 15:00:00 +0000
+Message-ID: <aws-invoice-2026-11@amazon.com>
+Authentication-Results: mx.acme-corp.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="aws-boundary-06"
+
+--aws-boundary-06
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Amazon Web Services Billing Statement
+
+Account ID: 4829-1102-8834
+Billing Period: Nov 1 - Nov 30, 2026
+Total Charged: $142.87 USD (Settled automatically via Visa ending in 4242)
+
+Summary:
+- Amazon EC2: $84.20
+- Amazon S3: $19.45
+- Amazon CloudWatch & Networking: $39.22
+
+No action is required. You can download your PDF invoice anytime from the AWS Billing Console:
+https://console.aws.amazon.com/billing/home#/bills
+
+Thank you for using Amazon Web Services.
+--aws-boundary-06
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { margin: 0; padding: 28px; background: #f2f3f3; font-family: Arial, sans-serif; color: #16191f; }
+    .card { max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #d5dbdb; border-radius: 4px; overflow: hidden; }
+    .header { background: #232f3e; color: #ffffff; padding: 18px 28px; font-size: 18px; font-weight: 700; }
+    .body { padding: 24px 28px; font-size: 14px; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #eaeded; font-size: 13px; }
+    th { background: #fafafa; color: #545b64; }
+    .total { font-weight: 700; font-size: 15px; color: #16191f; }
+    .status { display: inline-block; background: #e6f4ea; color: #137333; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+    .footer { padding: 14px 28px; background: #fafafa; font-size: 12px; color: #545b64; border-top: 1px solid #eaeded; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">Amazon Web Services &middot; Monthly Billing Statement</div>
+    <div class="body">
+      <p style="margin-top:0;">Your monthly AWS statement for <strong>November 2026</strong> is now available. Payment was settled automatically; no action is required.</p>
+      <p><span class="status">Paid in Full via Auto-Pay</span></p>
+      <table>
+        <tr><th>Service</th><th>Amount (USD)</th></tr>
+        <tr><td>Amazon EC2 (Compute)</td><td>$84.20</td></tr>
+        <tr><td>Amazon S3 (Storage)</td><td>$19.45</td></tr>
+        <tr><td>CloudWatch &amp; Data Transfer</td><td>$39.22</td></tr>
+        <tr><td class="total">Total Charged (Visa •••• 4242)</td><td class="total">$142.87</td></tr>
+      </table>
+      <p>View full itemized invoice in the <a href="https://console.aws.amazon.com/billing/home#/bills" style="color:#0073bb;">AWS Billing Console</a>.</p>
+    </div>
+    <div class="footer">
+      Account ID: 4829-1102-8834 &middot; Amazon Web Services, Inc.
+    </div>
+  </div>
+</body>
+</html>
+--aws-boundary-06--

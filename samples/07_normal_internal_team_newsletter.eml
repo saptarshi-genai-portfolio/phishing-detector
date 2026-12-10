@@ -1,0 +1,66 @@
+From: Internal Comms <comms@acme-corp.example>
+To: All Staff <all-staff@acme-corp.example>
+Reply-To: Internal Comms <comms@acme-corp.example>
+Subject: Acme Engineering Weekly Digest - Dec 10, 2026
+Date: Thu, 10 Dec 2026 16:00:00 +0000
+Message-ID: <digest-2026-w50@acme-corp.example>
+Authentication-Results: mx.acme-corp.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="acme-boundary-07"
+
+--acme-boundary-07
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Acme Engineering Weekly Digest - Dec 10, 2026
+
+Highlights this week:
+1. Security Engineering shipped dual-engine email inspection to staging.
+2. Scheduled database maintenance window: Sunday 02:00-03:00 UTC.
+3. Q4 All-Hands Demo Day is scheduled for Thursday, Dec 17 at 10:00 AM PT.
+
+Read the full notes on the intranet:
+https://intranet.acme-corp.example/updates/2026-w50
+--acme-boundary-07
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { margin: 0; padding: 28px; background: #f8fafc; font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; }
+    .sheet { max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; }
+    .hero { background: #0f172a; color: #ffffff; padding: 24px 28px; }
+    .section { padding: 20px 28px; border-bottom: 1px solid #f1f5f9; }
+    h2 { font-size: 15px; margin: 0 0 6px; color: #0f172a; }
+    p { font-size: 14px; line-height: 1.55; margin: 0; color: #475569; }
+    .footer { padding: 16px 28px; font-size: 12px; color: #64748b; background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="hero">
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#94a3b8;">Acme Corp &middot; Weekly Update</div>
+      <div style="font-size:20px;font-weight:700;margin-top:4px;">Engineering &amp; Product Digest</div>
+    </div>
+    <div class="section">
+      <h2>1. Dual-Engine Phishing Detector in Staging</h2>
+      <p>Security Engineering completed integration testing for our text and vision inspection pipeline. Demo environments are ready for client walkthroughs.</p>
+    </div>
+    <div class="section">
+      <h2>2. Sunday Maintenance Window</h2>
+      <p>Staging analytics clusters will undergo routine indexing on Sunday from 02:00 to 03:00 UTC with no expected production impact.</p>
+    </div>
+    <div class="section" style="border-bottom:none;">
+      <h2>3. Q4 All-Hands Demo Day</h2>
+      <p>Join us Thursday, Dec 17 at 10:00 AM PT. Full agenda is posted on the <a href="https://intranet.acme-corp.example/updates/2026-w50" style="color:#2563eb;">Acme Intranet</a>.</p>
+    </div>
+    <div class="footer">
+      Acme Corp Internal Communications &middot; San Francisco, CA
+    </div>
+  </div>
+</body>
+</html>
+--acme-boundary-07--

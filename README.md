@@ -52,7 +52,7 @@ Open `backend/.env` and set your Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.1-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
 MAX_UPLOAD_MB=10
 PLAYWRIGHT_TIMEOUT_MS=15000
 LLM_TIMEOUT_MS=30000
