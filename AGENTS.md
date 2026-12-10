@@ -10,7 +10,7 @@ Never collapse the two engines into one LLM call.
 ## Stack
 
 **frontend/** — Vite + React 19 + TypeScript · Tailwind CSS · native `fetch` · polling via `setInterval` · single-page upload → results flow. No router, no state library, no component library. 
-**backend/** — FastAPI (Python 3.11+) · Pydantic v2 · `mail-parser` · Playwright (sandboxed) · LangGraph v1 · `gemini-3.1-flash-lite` via `google-genai` · `tenacity` · `pydantic-settings`.
+**backend/** — FastAPI (Python 3.11+) · Pydantic v2 · `mail-parser` · Playwright (sandboxed) · LangGraph v1 · `gemini-3.5-flash-lite` via `google-genai` · `tenacity` · `pydantic-settings`.
 **infra/** — Docker & Docker Compose. Playwright MUST run inside the official `mcr.microsoft.com/playwright/python` image.
 Only `gemini-3.1-flash-lite`. No Groq/OpenAI/Anthropic.
 
