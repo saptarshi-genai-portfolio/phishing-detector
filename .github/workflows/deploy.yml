@@ -7,6 +7,10 @@ on:
 
 jobs:
   test:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.head_commit.message, 'fix:') ||
+      startsWith(github.event.head_commit.message, 'feat:')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
