@@ -21,25 +21,25 @@ const VERDICT_STYLES: Record<
   }
 > = {
   PHISHING: {
-    banner: 'border-red-200 bg-red-50 text-red-950',
-    badge: 'bg-red-600 text-white',
-    bar: 'bg-red-600',
+    banner: 'verdict-banner--phishing',
+    badge: 'verdict-badge--phishing',
+    bar: 'verdict-bar--phishing',
     label: 'PHISHING',
     description:
       'High-confidence phishing indicators detected. Do not click links or enter credentials.',
   },
   SUSPICIOUS: {
-    banner: 'border-amber-200 bg-amber-50 text-amber-950',
-    badge: 'bg-amber-500 text-white',
-    bar: 'bg-amber-500',
+    banner: 'verdict-banner--suspicious',
+    badge: 'verdict-badge--suspicious',
+    bar: 'verdict-bar--suspicious',
     label: 'SUSPICIOUS',
     description:
       'Multiple suspicious signals detected across engines. Verify sender authenticity before acting.',
   },
   LIKELY_SAFE: {
-    banner: 'border-emerald-200 bg-emerald-50 text-emerald-950',
-    badge: 'bg-emerald-600 text-white',
-    bar: 'bg-emerald-600',
+    banner: 'verdict-banner--safe',
+    badge: 'verdict-badge--safe',
+    bar: 'verdict-bar--safe',
     label: 'LIKELY SAFE',
     description:
       'No strong phishing or visual impersonation indicators were detected.',
@@ -51,9 +51,9 @@ function formatPercent(value: number): string {
 }
 
 function scoreBarColor(score: number): string {
-  if (score > 0.8) return 'bg-red-600'
-  if (score > 0.5) return 'bg-amber-500'
-  return 'bg-emerald-600'
+  if (score > 0.8) return 'verdict-bar--phishing'
+  if (score > 0.5) return 'verdict-bar--suspicious'
+  return 'verdict-bar--safe'
 }
 
 interface EngineCardProps {
@@ -72,23 +72,23 @@ function EngineCard({
   extraItems,
 }: EngineCardProps) {
   return (
-    <section className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="theme-card flex flex-col rounded-xl p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-          <p className="text-xs text-slate-500">{subtitle}</p>
+          <h3 className="text-base font-semibold">{title}</h3>
+          <p className="theme-text-subtle text-xs">{subtitle}</p>
         </div>
-        <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-800">
+        <span className="theme-score-pill rounded-lg px-2.5 py-1 text-sm font-semibold">
           {formatPercent(engine.score)}
         </span>
       </div>
 
       <div className="mt-3">
-        <div className="mb-1 flex justify-between text-xs text-slate-500">
+        <div className="theme-text-subtle mb-1 flex justify-between text-xs">
           <span>Risk Score ({engine.score.toFixed(2)})</span>
           <span>Engine Confidence: {formatPercent(engine.confidence)}</span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="theme-progress-track h-2 w-full overflow-hidden rounded-full">
           <div
             className={`h-full rounded-full transition-all duration-300 ${scoreBarColor(engine.score)}`}
             style={{ width: formatPercent(engine.score) }}
@@ -97,32 +97,32 @@ function EngineCard({
       </div>
 
       <div className="mt-4 flex-1">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <h4 className="theme-text-subtle text-xs font-semibold uppercase tracking-wide">
           Indicators
         </h4>
         {engine.indicators.length > 0 ? (
-          <ul className="mt-2 space-y-1.5 text-sm text-slate-700">
+          <ul className="theme-text-body mt-2 space-y-1.5 text-sm">
             {engine.indicators.map((indicator, index) => (
               <li key={`${index}-${indicator}`} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span className="theme-dot-muted mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" />
                 <span>{indicator}</span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-sm text-slate-400">No indicators reported.</p>
+          <p className="theme-text-faint mt-2 text-sm">No indicators reported.</p>
         )}
       </div>
 
       {extraItems && extraItems.length > 0 && (
-        <div className="mt-4 border-t border-slate-100 pt-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="theme-card-divider mt-4 pt-3">
+          <h4 className="theme-text-subtle text-xs font-semibold uppercase tracking-wide">
             {extraLabel}
           </h4>
-          <ul className="mt-1.5 space-y-1 text-xs text-slate-600">
+          <ul className="theme-text-muted mt-1.5 space-y-1 text-xs">
             {extraItems.map((item, index) => (
               <li key={`${index}-${item}`} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-amber-500" />
+                <span className="theme-dot-warning mt-1.5 h-1 w-1 shrink-0 rounded-full" />
                 <span>{item}</span>
               </li>
             ))}
@@ -226,27 +226,27 @@ function App() {
   const verdictStyle = result ? VERDICT_STYLES[result.verdict] : null
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900">
+    <div className="theme-page min-h-screen px-4 py-10">
       <main className="mx-auto flex w-full max-w-4xl flex-col items-center">
         <header className="mb-8 text-center">
-          <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 ring-1 ring-indigo-200">
+          <span className="theme-badge-accent inline-flex items-center rounded-full px-3 py-1 text-xs font-medium">
             Dual-Engine NLP + Vision Analysis
           </span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
             Phishing Detector
           </h1>
-          <p className="mt-2 max-w-xl text-sm text-slate-600">
-            Upload a raw <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs font-medium">.eml</code> email file to inspect headers, links, and rendered HTML layout for phishing and brand impersonation.
+          <p className="theme-text-muted mt-2 max-w-xl text-sm">
+            Upload a raw <code className="theme-inline-code rounded px-1.5 py-0.5 text-xs font-medium">.eml</code> email file to inspect headers, links, and rendered HTML layout for phishing and brand impersonation.
           </p>
         </header>
 
         {status !== 'completed' || !result || !verdictStyle ? (
-          <section className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <section className="theme-card w-full max-w-lg rounded-2xl p-6 shadow-sm sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label
                   htmlFor="eml-file-input"
-                  className="block text-sm font-medium text-slate-700"
+                  className="theme-text-body block text-sm font-medium"
                 >
                   Email File (.eml)
                 </label>
@@ -257,11 +257,11 @@ function App() {
                   accept=".eml"
                   disabled={isBusy}
                   onChange={handleFileChange}
-                  className="mt-2 block w-full cursor-pointer rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-sm text-slate-600 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:border-indigo-400 hover:file:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="theme-file-input mt-2 block w-full cursor-pointer rounded-xl px-4 py-5 text-sm"
                 />
                 {selectedFile && (
-                  <p className="mt-2 text-xs text-slate-500">
-                    Selected: <span className="font-medium text-slate-700">{selectedFile.name}</span>{' '}
+                  <p className="theme-text-subtle mt-2 text-xs">
+                    Selected: <span className="theme-text-body font-medium">{selectedFile.name}</span>{' '}
                     ({(selectedFile.size / 1024).toFixed(1)} KB)
                   </p>
                 )}
@@ -270,7 +270,7 @@ function App() {
               {error && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+                  className="theme-alert-error rounded-xl px-4 py-3 text-sm"
                 >
                   {error}
                 </div>
@@ -279,7 +279,7 @@ function App() {
               <button
                 type="submit"
                 disabled={isBusy || !selectedFile}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                className="theme-btn-primary flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-sm transition"
               >
                 {isBusy && (
                   <span
@@ -295,7 +295,7 @@ function App() {
               </button>
 
               {status === 'polling' && jobId && (
-                <p className="text-center text-xs text-slate-500">
+                <p className="theme-text-subtle text-center text-xs">
                   Job <code className="font-mono">{jobId}</code> is running in parallel...
                 </p>
               )}
@@ -304,7 +304,7 @@ function App() {
         ) : (
           <div className="w-full space-y-6">
             <section
-              className={`rounded-2xl border p-6 shadow-sm ${verdictStyle.banner}`}
+              className={`rounded-2xl p-6 shadow-sm ${verdictStyle.banner}`}
             >
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
@@ -326,13 +326,13 @@ function App() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-100"
+                  className="theme-btn-secondary shrink-0 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition"
                 >
                   Analyze another email
                 </button>
               </div>
 
-              <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-white/70">
+              <div className="theme-progress-track--verdict mt-4 h-2.5 w-full overflow-hidden rounded-full">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${verdictStyle.bar}`}
                   style={{ width: formatPercent(result.confidence) }}
@@ -356,8 +356,8 @@ function App() {
             </div>
 
             {result.indicators.length > 0 && (
-              <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h3 className="text-sm font-semibold text-slate-900">
+              <section className="theme-card rounded-xl p-5 shadow-sm">
+                <h3 className="text-sm font-semibold">
                   Merged Signal Feed
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -368,8 +368,8 @@ function App() {
                         key={`${index}-${indicator}`}
                         className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
                           isText
-                            ? 'bg-indigo-50 text-indigo-800 ring-1 ring-indigo-200'
-                            : 'bg-purple-50 text-purple-800 ring-1 ring-purple-200'
+                            ? 'theme-tag-text'
+                            : 'theme-tag-vision'
                         }`}
                       >
                         {indicator}

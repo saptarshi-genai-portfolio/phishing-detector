@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+:root {
+  /* Global theme control — change --theme-hue (e.g., 192 Teal/Cyan, 212 Ocean Blue,
+     265 Violet, 24 Terracotta) or override tokens below to re-theme the whole UI. */
+  --theme-hue: 192;
+  --theme-sat: 82%;
+
+  /* Primary Brand Scale */
+  --color-primary: hsl(var(--theme-hue), var(--theme-sat), 32%);
+  --color-primary-hover: hsl(var(--theme-hue), var(--theme-sat), 26%);
+  --color-primary-border: hsl(var(--theme-hue), 60%, 76%);
+  --color-primary-soft: hsl(var(--theme-hue), 72%, 94%);
+  --color-primary-text: hsl(var(--theme-hue), 85%, 22%);
+
+  /* Secondary Engine Accent (Vision Engine tags) */
+  --theme-secondary-hue: calc(var(--theme-hue) + 28);
+  --color-secondary-soft: hsl(var(--theme-secondary-hue), 68%, 94%);
+  --color-secondary-border: hsl(var(--theme-secondary-hue), 52%, 78%);
+  --color-secondary-text: hsl(var(--theme-secondary-hue), 75%, 26%);
+
+  /* Global Surfaces, Borders & Typography (subtly tinted by --theme-hue) */
+  --color-bg: hsl(var(--theme-hue), 30%, 96%);
+  --color-surface: #ffffff;
+  --color-surface-muted: hsl(var(--theme-hue), 24%, 93%);
+  --color-border: hsl(var(--theme-hue), 22%, 86%);
+  --color-border-strong: hsl(var(--theme-hue), 18%, 74%);
+  --color-text: hsl(var(--theme-hue), 35%, 14%);
+  --color-text-body: hsl(var(--theme-hue), 24%, 26%);
+  --color-text-muted: hsl(var(--theme-hue), 18%, 40%);
+  --color-text-subtle: hsl(var(--theme-hue), 14%, 52%);
+  --color-text-faint: hsl(var(--theme-hue), 12%, 62%);
+
+  /* Semantic Risk / Verdict Tokens */
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-text: #7f1d1d;
+  --color-danger-solid: #dc2626;
+
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-warning-text: #78350f;
+  --color-warning-solid: #f59e0b;
+
+  --color-safe-bg: #ecfdf5;
+  --color-safe-border: #a7f3d0;
+  --color-safe-text: #064e3b;
+  --color-safe-solid: #059669;
+}
+
+.theme-page {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.theme-text-body {
+  color: var(--color-text-body);
+}
+
+.theme-text-muted {
+  color: var(--color-text-muted);
+}
+
+.theme-text-subtle {
+  color: var(--color-text-subtle);
+}
+
+.theme-text-faint {
+  color: var(--color-text-faint);
+}
+
+.theme-inline-code {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.theme-badge-accent {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  box-shadow: inset 0 0 0 1px var(--color-primary-border);
+}
+
+.theme-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.theme-card-divider {
+  border-top: 1px solid var(--color-surface-muted);
+}
+
+.theme-score-pill {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.theme-progress-track {
+  background-color: var(--color-surface-muted);
+}
+
+.theme-progress-track--verdict {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.theme-dot-muted {
+  background-color: var(--color-border-strong);
+}
+
+.theme-dot-warning {
+  background-color: var(--color-warning-solid);
+}
+
+.theme-file-input {
+  border: 1px dashed var(--color-border-strong);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  transition: border-color 150ms ease;
+}
+
+.theme-file-input:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.theme-file-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.theme-file-input::file-selector-button {
+  margin-right: 1rem;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background-color 150ms ease;
+}
+
+.theme-file-input:hover:not(:disabled)::file-selector-button {
+  background-color: var(--color-primary-hover);
+}
+
+.theme-file-input:disabled::file-selector-button {
+  cursor: not-allowed;
+}
+
+.theme-btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.theme-btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.theme-btn-primary:disabled {
+  cursor: not-allowed;
+  background-color: var(--color-border-strong);
+}
+
+.theme-btn-secondary {
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-btn-secondary:hover {
+  background-color: var(--color-surface-muted);
+}
+
+.theme-btn-primary:focus-visible,
+.theme-btn-secondary:focus-visible,
+.theme-file-input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.theme-alert-error {
+  border: 1px solid var(--color-danger-border);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.theme-tag-text {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  box-shadow: inset 0 0 0 1px var(--color-primary-border);
+}
+
+.theme-tag-vision {
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary-text);
+  box-shadow: inset 0 0 0 1px var(--color-secondary-border);
+}
+
+.verdict-banner--phishing {
+  border: 1px solid var(--color-danger-border);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.verdict-badge--phishing,
+.verdict-bar--phishing {
+  background-color: var(--color-danger-solid);
+  color: #ffffff;
+}
+
+.verdict-banner--suspicious {
+  border: 1px solid var(--color-warning-border);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.verdict-badge--suspicious,
+.verdict-bar--suspicious {
+  background-color: var(--color-warning-solid);
+  color: #ffffff;
+}
+
+.verdict-banner--safe {
+  border: 1px solid var(--color-safe-border);
+  background-color: var(--color-safe-bg);
+  color: var(--color-safe-text);
+}
+
+.verdict-badge--safe,
+.verdict-bar--safe {
+  background-color: var(--color-safe-solid);
+  color: #ffffff;
+}
