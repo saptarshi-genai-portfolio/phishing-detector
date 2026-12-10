@@ -12,6 +12,11 @@ class Settings(BaseSettings):
     llm_timeout_ms: int = 30000
     log_level: str = "INFO"
 
+    @property
+    def GEMINI_API_KEY(self) -> str:
+        """Uppercase alias for gemini_api_key."""
+        return self.gemini_api_key
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
