@@ -17,6 +17,11 @@ class Settings(BaseSettings):
         """Uppercase alias for gemini_api_key."""
         return self.gemini_api_key
 
+    @property
+    def MAX_UPLOAD_MB(self) -> int:
+        """Uppercase alias for max_upload_mb."""
+        return self.max_upload_mb
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

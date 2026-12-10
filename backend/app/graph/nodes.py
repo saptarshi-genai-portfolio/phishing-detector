@@ -5,6 +5,8 @@ from app.graph.state import AnalysisState
 from app.llm.text import analyze_email_text
 from app.llm.vision import analyze_screenshot_vision
 from app.models.schemas import EngineResult
+from app.services.deterministic import run_deterministic_checks
+from app.services.email_parser import parse_email_bytes
 from app.services.screenshot import capture_html_screenshot
 
 logger = logging.getLogger(__name__)
@@ -17,6 +19,20 @@ def _fallback_engine_result(engine_name: str, exc: Exception) -> EngineResult:
         indicators=[f"{engine_name} analysis unavailable ({type(exc).__name__})"],
         confidence=0.0,
     )
+
+
+async def parse_email_node(state: AnalysisState) -> dict[str, Any]:
+    """LangGraph entry node that parses raw email bytes and runs deterministic checks.
+
+    Args:
+        state: Current LangGraph ``AnalysisState`` containing raw ``email_bytes``.
+
+    Returns:
+        Partial state update ``{"parsed": parsed, "deterministic": deterministic}``.
+    """
+    parsed = parse_email_bytes(state["email_bytes"])
+    deterministic = run_deterministic_checks(parsed)
+    return {"parsed": parsed, "deterministic": deterministic}
 
 
 async def run_text_engine(state: AnalysisState) -> dict[str, Any]:
@@ -77,3 +93,40 @@ async def run_vision_engine(state: AnalysisState) -> dict[str, Any]:
         result = _fallback_engine_result("Vision", exc)
 
     return {"vision_result": result.model_dump()}
+
+
+async def fuse_results(state: AnalysisState) -> dict[str, Any]:
+    """LangGraph fan-in node combining Text and Vision engine outputs.
+
+    Args:
+        state: Current LangGraph ``AnalysisState`` containing both engine results.
+
+    Returns:
+        Partial state update ``{"fused": {"verdict", "confidence", "indicators"}}``.
+    """
+    text_result = state.get("text_result", {})
+    vision_result = state.get("vision_result", {})
+
+    text_score = float(text_result.get("score", 0.0))
+    vision_score = float(vision_result.get("score", 0.0))
+
+    if text_score > 0.8 or vision_score > 0.8:
+        verdict = "PHISHING"
+    elif text_score > 0.5 and vision_score > 0.5:
+        verdict = "SUSPICIOUS"
+    else:
+        verdict = "LIKELY_SAFE"
+
+    confidence = max(text_score, vision_score)
+    combined_indicators = [
+        *[f"Text: {indicator}" for indicator in text_result.get("indicators", [])],
+        *[f"Vision: {indicator}" for indicator in vision_result.get("indicators", [])],
+    ]
+
+    return {
+        "fused": {
+            "verdict": verdict,
+            "confidence": confidence,
+            "indicators": combined_indicators,
+        }
+    }
