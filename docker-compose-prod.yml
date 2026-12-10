@@ -1,0 +1,36 @@
+services:
+  backend:
+    image: ${GHCR_IMAGE_PREFIX:-ghcr.io/saptarshi-genai-portfolio/phishing-detector}/backend:${IMAGE_TAG:-latest}
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: phishing-detector-backend
+    ports:
+      - "${PROD_BACKEND_PORT:-5002}:8000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    shm_size: "512mb"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    image: ${GHCR_IMAGE_PREFIX:-ghcr.io/saptarshi-genai-portfolio/phishing-detector}/frontend:${IMAGE_TAG:-latest}
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: phishing-detector-frontend
+    ports:
+      - "${PROD_FRONTEND_PORT:-5001}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+

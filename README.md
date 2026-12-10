@@ -232,6 +232,47 @@ If you want to run both services directly on your host machine:
 
 ---
 
+## CI/CD & Production Deployment (GitHub Actions + GHCR + VPS)
+
+For public repositories, **GitHub Actions** and **GitHub Container Registry (GHCR)** are free (`ubuntu-latest` minutes and public package storage/pulls).
+
+Pushing to `main` triggers [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
+1. **`test`** — Runs backend `pytest` unit tests and frontend `npm run lint && npm run build`.
+2. **`build-and-push`** — Builds `backend` and `frontend` images using [docker-compose-prod.yml](docker-compose-prod.yml) and pushes `:latest` and `:<short-sha>` tags to `ghcr.io/<owner>/<repo>/backend` and `ghcr.io/<owner>/<repo>/frontend`.
+3. **`deploy`** — Copies `docker-compose-prod.yml` to `/opt/phishing-detector/` on your VPS, logs into GHCR, pulls the latest images, and starts both containers (`frontend` on port **`5001`**, `backend` on port **`5002`**).
+
+### One-Time Setup
+
+1. **GitHub Repository Secrets** (**Settings → Secrets and variables → Actions**):
+   - `VPS_HOST` — Public IP or domain of your VPS
+   - `VPS_USER` — SSH username (with Docker permission)
+   - `VPS_SSH_KEY` — Private SSH key matching `~/.ssh/authorized_keys` on the VPS
+   - `VPS_SSH_PASSPHRASE` — Passphrase for the SSH key (if any)
+
+2. **VPS Preparation** (run once on your VPS):
+   ```bash
+   sudo mkdir -p /opt/phishing-detector/backend
+   sudo chown -R "$USER":"$USER" /opt/phishing-detector
+   cat <<'EOF' > /opt/phishing-detector/backend/.env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   GEMINI_MODEL=gemini-3.1-flash-lite
+   MAX_UPLOAD_MB=10
+   PLAYWRIGHT_TIMEOUT_MS=15000
+   LLM_TIMEOUT_MS=30000
+   LOG_LEVEL=INFO
+   EOF
+   ```
+
+3. **Optional — Make GHCR Packages Public:**
+   Newly pushed GHCR packages default to Private. In GitHub → **Packages** → select each package (`backend` / `frontend`) → **Package settings** → **Change visibility** → **Public**.
+
+4. **Verify Live Deployment:**
+   - Frontend UI: `http://<VPS_HOST>:5001`
+   - Proxied API Health: `http://<VPS_HOST>:5001/api/health`
+   - Direct Backend Health: `http://<VPS_HOST>:5002/health`
+
+---
+
 ## Future Note: Docker Hub Deployment
 
 Right now, `docker-compose.yml` builds images locally from `./backend` and `./frontend`, so anyone can run the stack on any PC without pulling from Docker Hub. When you are ready to publish images later:
