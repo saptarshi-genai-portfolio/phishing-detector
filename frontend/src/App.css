@@ -1,25 +1,39 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Yantramanav:wght@100;300;400;500;700;900&display=swap');
 
 :root {
-  /* Global theme control — change --theme-hue (e.g., 192 Teal/Cyan, 212 Ocean Blue,
-     265 Violet, 24 Terracotta) or override tokens below to re-theme the whole UI. */
-  --theme-hue: 192;
-  --theme-sat: 82%;
+  /* ============================================================
+     THEME: #00aeef  =  rgb(0, 174, 239)
+     RGB channels + alpha are separated so opacity can be
+     tuned centrally via --alpha-* variables.
+     ============================================================ */
+  --theme-hue: 197;
+  --theme-sat: 100%;
 
-  /* Primary Brand Scale */
-  --color-primary: hsl(var(--theme-hue), var(--theme-sat), 32%);
-  --color-primary-hover: hsl(var(--theme-hue), var(--theme-sat), 26%);
-  --color-primary-border: hsl(var(--theme-hue), 60%, 76%);
-  --color-primary-soft: hsl(var(--theme-hue), 72%, 94%);
-  --color-primary-text: hsl(var(--theme-hue), 85%, 22%);
+  /* Primary RGB channels (no alpha) */
+  --color-primary-rgb: 0, 174, 239;
+  --color-primary-hover-rgb: 0, 150, 209;
+  --color-primary-text-rgb: 0, 82, 111;
 
-  /* Secondary Engine Accent (Vision Engine tags) */
+  /* Alpha controls — change these to tune opacity globally */
+  --alpha-primary: 1;
+  --alpha-primary-border: 0.4;
+  --alpha-primary-soft: 0.1;
+
+  /* Primary Brand Scale — built from RGB + alpha vars */
+  --color-primary: rgba(var(--color-primary-rgb), var(--alpha-primary));
+  --color-primary-hover: rgba(var(--color-primary-hover-rgb), var(--alpha-primary));
+  --color-primary-border: rgba(var(--color-primary-rgb), var(--alpha-primary-border));
+  --color-primary-soft: rgba(var(--color-primary-rgb), var(--alpha-primary-soft));
+  --color-primary-text: rgba(var(--color-primary-text-rgb), 1);
+
+  /* Secondary Engine Accent (Vision Engine tags) — shifted blue-indigo */
   --theme-secondary-hue: calc(var(--theme-hue) + 28);
   --color-secondary-soft: hsl(var(--theme-secondary-hue), 68%, 94%);
   --color-secondary-border: hsl(var(--theme-secondary-hue), 52%, 78%);
   --color-secondary-text: hsl(var(--theme-secondary-hue), 75%, 26%);
 
-  /* Global Surfaces, Borders & Typography (subtly tinted by --theme-hue) */
+  /* Global Surfaces, Borders & Typography (tinted by --theme-hue = 197) */
   --color-bg: hsl(var(--theme-hue), 30%, 96%);
   --color-surface: #ffffff;
   --color-surface-muted: hsl(var(--theme-hue), 24%, 93%);
@@ -47,9 +61,10 @@
   --color-safe-text: #064e3b;
   --color-safe-solid: #059669;
 }
-
+body{font-family: "Lato", sans-serif;}
+h1, h2, h3, h4, h5, h6{font-family: "Yantramanav", sans-serif;}
 .theme-page {
-  background-color: var(--color-bg);
+  background: radial-gradient(at 0, rgba(var(--color-primary-rgb), 0.04),#0000 70%),rgba(var(--color-primary-rgb), 0.04);
   color: var(--color-text);
 }
 
@@ -70,8 +85,8 @@
 }
 
 .theme-inline-code {
-  background-color: var(--color-surface-muted);
-  color: var(--color-text);
+  background-color: rgba(var(--color-primary-rgb), 1);
+  color: #fff;
 }
 
 .theme-badge-accent {
@@ -82,7 +97,7 @@
 
 .theme-card {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
 }
 
 .theme-card-divider {
@@ -119,6 +134,7 @@
 
 .theme-file-input:hover:not(:disabled) {
   border-color: var(--color-primary);
+  background-color: rgba(var(--color-primary-rgb), 0.05);
 }
 
 .theme-file-input:disabled {
