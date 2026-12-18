@@ -226,16 +226,17 @@ function App() {
   const verdictStyle = result ? VERDICT_STYLES[result.verdict] : null
 
   return (
-    <div className="theme-page min-h-screen px-4 py-10">
+    <div className="theme-page min-h-screen flex items-center justify-center px-4 py-10">
       <main className="mx-auto flex w-full max-w-4xl flex-col items-center">
         <header className="mb-8 text-center">
           <span className="theme-badge-accent inline-flex items-center rounded-full px-3 py-1 text-xs font-medium">
             Dual-Engine NLP + Vision Analysis
           </span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl text-[var(--color-primary-text)]">
             Phishing Detector
           </h1>
-          <p className="theme-text-muted mt-2 max-w-xl text-sm">
+          <p className="mb-4 max-w-xl text-sm text-[var(--color-primary)]">By Webguru Infosystems</p>
+          <p className="theme-text-muted mb-0 max-w-xl text-sm">
             Upload a raw <code className="theme-inline-code rounded px-1.5 py-0.5 text-xs font-medium">.eml</code> email file to inspect headers, links, and rendered HTML layout for phishing and brand impersonation.
           </p>
         </header>
